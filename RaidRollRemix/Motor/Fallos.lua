@@ -360,7 +360,7 @@ local PULL_EVENTS = { SWING_DAMAGE = true, SWING_MISSED = true, RANGE_DAMAGE = t
 -------------------------------------------------------------------------------
 
 local CFG_DEFAULTS = {
-    enabled = true, applyRolls = true, announce = true, announceChan = "RAID", whisper = false, sync = true,
+    enabled = true, solo25H = true, applyRolls = true, announce = true, announceChan = "RAID", whisper = false, sync = true,
     review = false, consumeOnWin = false, autoSession = true, wipePct = 20, mcDamage = 13000, pactSeconds = 5,
     backlashVictims = 4, chilledStacks = 6, disarmSwing = 4000, seq = 0,
     -- pulls
@@ -548,6 +548,15 @@ local function InstanceKind()
     return nil
 end
 FX.InstanceKind = InstanceKind
+-- Los fallos son solo de banda de 25 heroica (se puede quitar en Ajustes)
+function FX:Vale25H() return not self:Cfg().solo25H or ns.Registro:CurrentDiff() == "h25" end
+-- ¿Se restan ahora? En otra banda no; fuera de una banda sí, por si el botín se reparte después
+function FX:Cuentan()
+    local c = self:Cfg()
+    if not c.applyRolls then return false end
+    local dif = c.solo25H and ns.Registro:CurrentDiff()
+    return not dif or dif == "h25"
+end
 local function IsHeroic() local _, h = InstanceKind(); return h and true or false end
 
 -------------------------------------------------------------------------------
@@ -591,7 +600,7 @@ function FX:FindEntry(s, id)
 end
 
 function FX:Penalty(name, s)
-    if not self:Cfg().applyRolls then return 0 end
+    if not self:Cuentan() then return 0 end
     s = s or self:Current()
     local p = 0
     for _, e in ipairs(s.list) do if e.player == name and e.state == "ok" then p = p + (e.pts or 0) end end
@@ -684,7 +693,7 @@ function FX:Add(player, ruleKey, opts)
     if not r or not player then return end
     local c = self:Cfg()
     if opts.src == "auto" then
-        if not c.enabled or not self:RuleOn(ruleKey) or not self:CanDetect() then return end
+        if not c.enabled or not self:RuleOn(ruleKey) or not self:CanDetect() or not self:Vale25H() then return end
     end
     local s = self:Current()
     local heroic = IsHeroic()
@@ -726,7 +735,7 @@ end
 
 -- cobrar los descuentos al ganar un objeto (opción)
 function FX:OnWin(name)
-    if not self:Cfg().consumeOnWin or not name then return end
+    if not self:Cfg().consumeOnWin or not name or not self:Cuentan() then return end
     local s = self:Current()
     for _, e in ipairs(s.list) do if e.player == name and e.state == "ok" then self:SetState(s, e, "paid") end end
 end
@@ -1115,7 +1124,7 @@ local function EndEncounter()
     end
     FX.lastEncounter = { key = e.key, wiped = wiped, t = time() }
     -- se apunta quién estaba y qué reglas se miraban: lo demás (quién cumple y quién no) sale de los fallos
-    if now - e.start >= 15 then
+    if now - e.start >= 15 and FX:Vale25H() then
         local ev = { t = e.t, fin = time(), key = e.key, wipe = wiped or nil, muerto = e.bossDead or nil, heroico = e.heroic or nil, gente = {}, reglas = {} }
         for name, r in pairs(roster) do if r.online then ev.gente[name] = r.class or "" end end
         for _, r in ipairs(FX.RULES) do

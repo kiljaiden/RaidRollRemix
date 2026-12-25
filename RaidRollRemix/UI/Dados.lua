@@ -209,7 +209,7 @@ local function Titulo(h, resta)
 	return s
 end
 local function PonNombre(h)
-	F.nombre.t:SetText(Titulo(h, h and h.estado == "tirando" and h.fin - GetTime()))
+	F.nombre.t:SetText(Titulo(h, h and h.estado == "tirando" and h.fin and h.fin - GetTime()))
 	F.nombre:SetWidth(max(90, F.nombre.t:GetStringWidth() + 26))
 end
 function D:Reloj(h) if F and F:IsShown() and ns.Tiradas:Vista() == h then PonNombre(h) end end
@@ -333,4 +333,29 @@ function D:ConBotin()
 	cfg().botin = true
 	if F and F:IsShown() then self:Pintar() else self:Abrir() end
 	ns.Botin:Abrir(true)
+end
+
+-- Sitios de las ventanas flotantes: JaidenUI+ los lee y los reparte para que nada se pise.
+-- Cada uno: { id, nombre, ctx = "siempre"|"banda"|"jcj"|"mundo", w, h, marco(), esc(), leer(), poner(pos) }; pos = { punto, relativo, x, y } o nil (de serie)
+do
+	local E = _G.WargamesEstilo or {}; _G.WargamesEstilo = E; E.sitios = E.sitios or {}
+	E.sitios.RaidRollRemix = function()
+		if not ns.db then return {} end
+		local d = ns.db.dados
+		local function ventana(id, nombre, clave, marco, w, h, x, y)
+			return { id = id, nombre = nombre, ctx = "banda", w = w, h = h, marco = function() return _G[marco] end, leer = function() return ns.db[clave] end, poner = function(p)
+				ns.db[clave] = p; local f = _G[marco]
+				if f then f:ClearAllPoints(); if p then f:SetPoint(p[1], UIParent, p[2], p[3], p[4]) else f:SetPoint("CENTER", x, y) end end
+			end }
+		end
+		return {
+			{ id = "dados", nombre = "Ventanita de dados", ctx = "banda", w = 300, h = 230, cabecera = 44, marco = function() return ns.Dados.F end, esc = function() return d.escala or 1 end,
+				leer = function() return d.pos end, poner = function(p)
+					d.pos = p; local f = ns.Dados.F
+					if f then f:ClearAllPoints(); if p then f:SetPoint(p[1], UIParent, p[2], p[3], p[4]) else f:SetPoint("CENTER", 320, 60) end end
+				end },
+			ventana("carta", "Tarjeta para tirar", "posCarta", "RaidRollRemixCarta", 380, 176, 0, 220),
+			ventana("reloj", "Botín para intercambiar", "posReloj", "RaidRollRemixReloj", 290, 60, 380, -120),
+		}
+	end
 end

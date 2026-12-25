@@ -193,7 +193,7 @@ function T:DecirReglas()
 	else l[1] = "Una sola tirada por objeto: " .. self:TextoCategorias() .. ". Manda la categoría y luego el dado." end
 	l[#l + 1] = "Tenéis " .. d.duracion .. " s. Solo cuenta el primer dado" .. (d.desempateAuto and "; los empates se repiten solo entre los empatados." or ".")
 	if d.prioridadNoGanadores then l[#l + 1] = "Quien ya ganó algo de Principal esta noche va detrás de quien aún no tiene nada." end
-	if d.aplicarDescuentos and ns.Fallos:Cfg().applyRolls then l[#l + 1] = "Los fallos en los jefes descuentan puntos del dado." end
+	if d.aplicarDescuentos and ns.Fallos:Cuentan() then l[#l + 1] = "Los fallos en los jefes descuentan puntos del dado." end
 	if d.suerte.activa then l[#l + 1] = format("Racha: cada Principal que pierdes suma +%d al siguiente (tope +%d); al ganar vuelve a cero.", d.suerte.paso, d.suerte.tope) end
 	if modo == "reservas" and #ns.Reservas:Lista() > 0 then
 		l[#l + 1] = "Hay reservas" .. (d.reservas.exclusivas and ": lo reservado solo lo tiran quienes lo reservaron" or "") .. (d.reservas.unicoGana and "; si es uno solo, se lo lleva." or ".")
@@ -356,7 +356,7 @@ function T:Guardar(it, g)
 	if not g.nombre then return end
 	ns.Registro:OnWin(it.link, g.nombre)
 	-- sin dados no se le ha restado nada: su descuento sigue sin cumplir
-	if g.clave == "RR" or g.clave == "RES" or (g.clave == "MANO" and not it.consejoDado) then ns.Fallos:Incumplir(g.nombre, "se llevó " .. ns.NombreDe(it.link) .. " sin que se le restara") end
+	if ns.Fallos:Cuentan() and (g.clave == "RR" or g.clave == "RES" or (g.clave == "MANO" and not it.consejoDado)) then ns.Fallos:Incumplir(g.nombre, "se llevó " .. ns.NombreDe(it.link) .. " sin que se le restara") end
 	ns.Fallos:OnWin(g.nombre)
 	local acta
 	if it.hoja then
@@ -418,7 +418,7 @@ function T:Empezar(it, cat)
 	activa = h
 	it.estado = "tirando"
 	local extra, copias = "", it.cantidad > 1 and (" x" .. it.cantidad) or ""
-	if d.aplicarDescuentos then for _, t in ipairs(ns.Fallos:Totals()) do if t.pts > 0 and d.aplicarDescuentos and ns.Fallos:Cfg().applyRolls then extra = " · con descuentos por fallos" break end end end
+	if d.aplicarDescuentos then for _, t in ipairs(ns.Fallos:Totals()) do if t.pts > 0 and ns.Fallos:Cuentan() then extra = " · con descuentos por fallos" break end end end
 	if exclusiva then
 		ns.Decir(format("{rt1} %s%s reservado: solo tiran %s (/roll 100) · %d s%s {rt1}", it.link, copias, table.concat(presentes, ", "):sub(1, 110), d.duracion, extra))
 	elseif cat then
@@ -874,7 +874,7 @@ function T:Ajena(o)
 		end
 		local nombre, _, _, _, _, _, _, _, _, icono = GetItemInfo(o.link)
 		h = NuevaHoja({ pasivo = true, sid = o.sid, de = o.de, link = o.link, nombre = nombre or ns.NombreDe(o.link), icono = icono or ICONO, cats = o.cats or self:Categorias(),
-			clases = self:ClasesDe(o.link) })
+			clases = self:ClasesDe(o.link), duracion = o.duracion or 30, fin = GetTime() + (o.duracion or 30) })   -- con hora de fin antes de abrir la ventana
 		if ns.Dados then ns.Dados:AlEmpezar(h) end
 	end
 	h.duracion = o.duracion or 30

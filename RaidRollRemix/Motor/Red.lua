@@ -189,7 +189,12 @@ local function AlRecibir(msg, de)
 		end
 		if #cats == 0 or not d or not d:match(ns.LINK) then return end
 		local seg = math.max(1, math.min(300, tonumber(b) or 20))
-		local h = ns.db.seguirAjenas and ns.Tiradas:Ajena({ sid = a, de = de, link = d, cats = cats, duracion = seg })
+		-- si la mesa fallara, la tarjeta con los botones para tirar sale igual
+		local h
+		if ns.db.seguirAjenas then
+			local bien, r = pcall(ns.Tiradas.Ajena, ns.Tiradas, { sid = a, de = de, link = d, cats = cats, duracion = seg })
+			if bien then h = r else geterrorhandler()(r) end
+		end
 		if ns.db.verPopup then ns.Cartas:Mostrar({ sid = a, de = de, duracion = seg, cats = cats, link = d, hoja = h or nil }) end
 	elseif tipo == "V" then
 		local solo, l = {}, {}

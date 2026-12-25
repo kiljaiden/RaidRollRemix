@@ -6,6 +6,7 @@ local W, C = UI.W, UI.C
 local cols = {}
 
 local L = ns.Letra
+L.hayBarras = true
 L:Init(function() if not ns.db then return nil end ns.db.letra = ns.db.letra or { escala = ns.db.escala or 1 }; return ns.db.letra end)
 L:Add("RaidRollRemixPanel", { escala = true })
 for _, n in ipairs({ "RaidRollRemixDados", "RaidRollRemixDadosTaberna", "RaidRollRemixVentanaBotin", "RaidRollRemixVentanaBotinTaberna", "RaidRollRemixCarta", "RaidRollRemixRespuesta", "RaidRollRemixPuja",
@@ -22,7 +23,7 @@ local function Columna(p, x, w)
 	return c
 end
 
-UI.Paginas.ajustes = { titulo = "Ajustes", sub = "Pasa el ratón por encima de cada uno para saber qué hace",
+UI.Paginas.ajustes = { titulo = "Ajustes", sub = "Pasa el ratón por encima de cada uno para saber qué hace. Si agrandas la letra, /reload recoloca las ventanas.",
 	crear = function(p)
 		local d = function() return ns.db end
 		local fx = function() return ns.Fallos:Cfg() end
@@ -53,7 +54,7 @@ UI.Paginas.ajustes = { titulo = "Ajustes", sub = "Pasa el ratón por encima de c
 
 		local b = Columna(p, 276, 268)
 		b:Ti("FALLOS")
-		b:Ch("Detectarlos solos", fx, "enabled"); b:Ch("Restarlos de los dados", fx, "applyRolls"); b:Ch("Lo dudoso queda por revisar", fx, "review")
+		b:Ch("Detectarlos solos", fx, "enabled"); b:Ch("Solo en banda de 25 heroica", fx, "solo25H", "En las demás bandas no se apuntan fallos ni se restan de los dados."); b:Ch("Restarlos de los dados", fx, "applyRolls"); b:Ch("Lo dudoso queda por revisar", fx, "review")
 		b:Ch("Decir cada fallo en el chat", fx, "announce")
 		b:Gi({ { "RAID", "banda" }, { "RAID_WARNING", "aviso de banda" }, { "OFFICER", "oficiales" } }, fx, "announceChan", "Fallos por: %s")
 		b:Ch("Susurrárselo al jugador", fx, "whisper"); b:Ch("Compartirlos con la banda", fx, "sync"); b:Ch("Cobrarlos al ganar un objeto", fx, "consumeOnWin", "Al ganar, sus fallos quedan cobrados y vuelve a tirar limpio.")
@@ -79,6 +80,6 @@ UI.Paginas.ajustes = { titulo = "Ajustes", sub = "Pasa el ratón por encima de c
 		local t = W.Boton(c, "Probar tarjeta", 118, 22, function() ns.Cartas:Prueba() end); t:SetPoint("TOPLEFT", 12, c.y - 2)
 		local r = W.Boton(c, "Probar la red", 118, 22, function() ns.Red:Diagnostico() end, nil, "Comprueba si el servidor entrega los mensajes entre addons."); r:SetPoint("TOPLEFT", 138, c.y - 2); c.y = c.y - 28
 		W.Casilla(c, 12, c.y, "Botón en el minimapa", function() return not d().minimapa.oculto end, function(v) d().minimapa.oculto = not v; ns.Minimapa:Actualizar() end); c.y = c.y - 24
-		L:Controls(c, 12, c.y - 4, { texto = C.marfil, tenue = C.tenue, acento = C.laton, fondo = C.hondo }, true, 244)
+		L:Controls(c, 12, c.y - 4, { texto = C.marfil, tenue = C.tenue, acento = C.laton, fondo = C.hondo, sinNota = true }, true, 244)
 	end,
 	pintar = function() for _, c in ipairs(cols) do UI.Actualizar(c) end end }

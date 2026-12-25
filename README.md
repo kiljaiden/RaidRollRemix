@@ -6,10 +6,10 @@
 
 La mesa de dados de la banda: tiradas, reservas, GDKP, consejo de botín, comercio de 2 horas, fallos automáticos e historial.
 
-![versión](https://img.shields.io/badge/versión-7.2.0-blue) ![WoW](https://img.shields.io/badge/WoW-3.3.5a-orange) ![idioma](https://img.shields.io/badge/idioma-español-green)
+![versión](https://img.shields.io/badge/versión-7.2.1-blue) ![WoW](https://img.shields.io/badge/WoW-3.3.5a-orange) ![idioma](https://img.shields.io/badge/idioma-español-green)
 
 > [!NOTE]
-> **[Descargar la versión 7.2.0](https://github.com/kiljaiden/RaidRollRemix/releases/latest)**
+> **[Descargar la versión 7.2.1](https://github.com/kiljaiden/RaidRollRemix/releases/latest)**
 
 No lo tengas encendido a la vez que la versión 6 (carpeta `RaidRoll`): las dos usan `/rr`.
 

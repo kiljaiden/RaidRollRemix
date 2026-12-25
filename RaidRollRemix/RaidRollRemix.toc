@@ -8,7 +8,7 @@
 ## X-Copyright: Copyright (c) 2026 Crok y Don Arequipa
 ## X-Dedicatoria: Creado por Crok y Don Arequipa
 ## X-Icon: Interface\AddOns\RaidRollRemix\Media\emblema
-## Version: 7.2.0
+## Version: 7.2.1
 ## SavedVariables: RaidRollRemixDB
 
 Nucleo.lua
