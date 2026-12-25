@@ -112,6 +112,7 @@ UI.Paginas.comercio = { titulo = "Comercio", sub = "Lo que tienes y aún se pued
 		y = y - 8; Ti("CÓMO")
 		Ch("A mí, con sonido", "avisarYo"); Ch("Con resplandor rojo en la pantalla", "destello"); Ch("También en el chat de la banda", "avisarBanda")
 		y = y - 8; Ti("AL COMERCIAR")
+		Ch("Ventana de comercio de Raid Roll", "marco", "Cambia la ventana de comercio del juego por la de Raid Roll, con el botín que le debes a esa persona y el botón «Poner botín».")
 		Ch("Poner solo lo que ganó esa persona", "autoPoner", "Al abrir comercio con quien ganó algo, el objeto se coloca. Aceptar lo haces tú.")
 		Ch("Decir en la banda lo entregado y recibido", "anunciar")
 		local b = W.Boton(d, "Avisar a todos los que tienen algo", 244, 26, function()

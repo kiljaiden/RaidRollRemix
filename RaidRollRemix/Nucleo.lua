@@ -35,7 +35,7 @@ ns.DEFAULTS = {
 	dados = { activa = true, abrirAlTirar = true, abrirSueltas = true, sueltas = true, todas = false, piel = "clasica", filas = 5,
 		grupo = true, categoria = true, botin = true, escala = 1 },
 	-- comercio (2 horas)
-	comercio = { ventana = true, avisarYo = true, avisarBanda = false, destello = true, autoPoner = true, anunciar = false, m60 = false,
+	comercio = { ventana = true, marco = true, avisarYo = true, avisarBanda = false, destello = true, autoPoner = true, anunciar = false, m60 = false,
 		m30 = true, m15 = true, m10 = true },
 	bufos = {},
 	historial = {}, escala = 1, minimapa = { angulo = 200, oculto = false },

@@ -6,10 +6,10 @@
 
 La mesa de dados de la banda: tiradas, reservas, GDKP, consejo de botín, comercio de 2 horas, fallos automáticos e historial.
 
-![versión](https://img.shields.io/badge/versión-7.1.0-blue) ![WoW](https://img.shields.io/badge/WoW-3.3.5a-orange) ![idioma](https://img.shields.io/badge/idioma-español-green)
+![versión](https://img.shields.io/badge/versión-7.2.0-blue) ![WoW](https://img.shields.io/badge/WoW-3.3.5a-orange) ![idioma](https://img.shields.io/badge/idioma-español-green)
 
 > [!NOTE]
-> **[Descargar la versión 7.1.0](https://github.com/kiljaiden/RaidRollRemix/releases/latest)**
+> **[Descargar la versión 7.2.0](https://github.com/kiljaiden/RaidRollRemix/releases/latest)**
 
 No lo tengas encendido a la vez que la versión 6 (carpeta `RaidRoll`): las dos usan `/rr`.
 
@@ -41,6 +41,7 @@ No lo tengas encendido a la vez que la versión 6 (carpeta `RaidRoll`): las dos 
 ### Además
 
 - Reloj de comercio de 2 horas.
+- Ventana de comercio propia: lo que das, lo que recibes y el botín que le debes a ese jugador, con un botón para ponerlo. Avisa si cambian la oferta.
 - Lista de deseos con aviso.
 - Salón de los dados: medias, cienes y unos.
 - Acta de la noche lista para Discord.

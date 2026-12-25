@@ -9,7 +9,7 @@ local L = ns.Letra
 L:Init(function() if not ns.db then return nil end ns.db.letra = ns.db.letra or { escala = ns.db.escala or 1 }; return ns.db.letra end)
 L:Add("RaidRollRemixPanel", { escala = true })
 for _, n in ipairs({ "RaidRollRemixDados", "RaidRollRemixDadosTaberna", "RaidRollRemixVentanaBotin", "RaidRollRemixVentanaBotinTaberna", "RaidRollRemixCarta", "RaidRollRemixRespuesta", "RaidRollRemixPuja",
-	"RaidRollRemixRegla", "RaidRollRemixReloj", "RaidRollRemixMenuDados", "RaidRollRemixCopia" }) do L:Add(n) end
+	"RaidRollRemixRegla", "RaidRollRemixReloj", "RaidRollRemixTrato", "RaidRollRemixMenuDados", "RaidRollRemixCopia" }) do L:Add(n) end
 
 local function Columna(p, x, w)
 	local c = W.Caja(p, x, 0, w, 520, C.tapete)

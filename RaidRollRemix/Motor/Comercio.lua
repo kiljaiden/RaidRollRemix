@@ -74,6 +74,7 @@ function X:Leer()
 	table.sort(nuevos, function(a, b) return a.fin < b.fin end)
 	for _, e in ipairs(nuevos) do e.para, e.h = Dueno(e.id, usados) end
 	self.lista = nuevos
+	if ns.Trato then ns.Trato:Pintar() end
 	if ns.Reloj then ns.Reloj:Cambio() end
 	if ns.VistaActual and ns.VistaActual() == "comercio" then ns.Refrescar() end
 end
@@ -140,6 +141,43 @@ end
 function X:De(nombre)
 	local l = {}
 	for _, e in ipairs(self.lista) do if e.para == nombre and e.fin > GetTime() then l[#l + 1] = e end end
+	return l
+end
+
+-- Todo lo que le debes y llevas encima: lo de arriba y, sin tiempo límite, lo que ganó y no se liga al recogerlo
+function X:Debe(nombre)
+	local l, cuenta, visto = self:De(nombre), {}, {}
+	for _, e in ipairs(l) do cuenta[e.id] = (cuenta[e.id] or 0) + 1 end
+	for _, e in ipairs(self.lista) do visto[e.bolsa .. ":" .. e.hueco] = true end
+	for _, h in ipairs(ns.db.historial) do
+		if time() - h.t > 10800 then break end
+		local id = ns.IdDe(h.link)
+		if id and h.ganador == nombre and not h.entregado then
+			if (cuenta[id] or 0) > 0 then cuenta[id] = cuenta[id] - 1
+			else
+				local e
+				for bolsa = 0, NUM_BAG_SLOTS do
+					for hueco = 1, GetContainerNumSlots(bolsa) do
+						local link = not e and not visto[bolsa .. ":" .. hueco] and GetContainerItemLink(bolsa, hueco)
+						if link and ns.IdDe(link) == id then
+							visto[bolsa .. ":" .. hueco] = true
+							e = { link = link, id = id, bolsa = bolsa, hueco = hueco, para = nombre }
+						end
+					end
+				end
+				l[#l + 1] = e
+			end
+		end
+	end
+	return l
+end
+-- De eso, lo que aún no está puesto en el comercio
+function X:PorPoner(nombre)
+	local puesto, l = {}, {}
+	for i = 1, 6 do local id = ns.IdDe(GetTradePlayerItemLink(i)); if id then puesto[id] = (puesto[id] or 0) + 1 end end
+	for _, e in ipairs(self:Debe(nombre)) do
+		if (puesto[e.id] or 0) > 0 then puesto[e.id] = puesto[e.id] - 1 else l[#l + 1] = e end
+	end
 	return l
 end
 
