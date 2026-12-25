@@ -13,6 +13,10 @@ La mesa de dados de la banda: tiradas, reservas, GDKP, consejo de botín, comerc
 
 No lo tengas encendido a la vez que la versión 6 (carpeta `RaidRoll`): las dos usan `/rr`.
 
+<p align="center">
+  <img src="captura.png" alt="Raid Roll Remix en el juego" width="900">
+</p>
+
 ## Funciones
 
 ### Cuatro modos de reparto
