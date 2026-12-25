@@ -9,7 +9,7 @@ La mesa de dados de la banda: tiradas, reservas, GDKP, consejo de botín, comerc
 ![versión](https://img.shields.io/badge/versión-7.1.0-blue) ![WoW](https://img.shields.io/badge/WoW-3.3.5a-orange) ![idioma](https://img.shields.io/badge/idioma-español-green)
 
 > [!NOTE]
-> Los archivos de descarga se subirán pronto. Esta página ya explica todo lo que ofrece el addon.
+> **[Descargar la versión 7.1.0](https://github.com/kiljaiden/RaidRollRemix/releases/latest)**
 
 No lo tengas encendido a la vez que la versión 6 (carpeta `RaidRoll`): las dos usan `/rr`.
 
@@ -75,7 +75,7 @@ No lo tengas encendido a la vez que la versión 6 (carpeta `RaidRoll`): las dos 
 
 ## Instalación
 
-1. Descarga el archivo cuando esté disponible y descomprímelo.
+1. Descarga el ZIP de la [última versión](https://github.com/kiljaiden/RaidRollRemix/releases/latest) y descomprímelo.
 2. Copia la carpeta en `World of Warcraft/Interface/AddOns`:
    - `RaidRollRemix`
 3. Reinicia el juego y activa el addon en la pantalla de personajes.

@@ -1,0 +1,28 @@
+LICENCIA COMPARTIDA - Raid Roll Remix
+Copyright (c) 2026 Crok y Don Arequipa.
+
+1. Lo que puedes hacer
+   Cualquiera puede, gratis y sin pedir permiso:
+   a) Usar el addon.
+   b) Modificarlo y mejorarlo.
+   c) Usar partes de su código o de sus gráficos en otros addons.
+   d) Compartir y publicar el original o tu versión.
+
+2. La condición: darnos el crédito
+   Si compartes el addon, una versión modificada o una parte de él:
+   a) Escribe de forma visible «Basado en Raid Roll Remix, de Crok y Don Arequipa»: en el
+      archivo .toc y en la página o mensaje donde lo publiques.
+   b) Conserva los nombres de Crok y Don Arequipa donde ya aparecen, y este archivo.
+   c) Di que es una versión modificada y quién la ha cambiado. Puedes añadir tu nombre al
+      nuestro, pero no sustituirlo ni presentar el trabajo original como tuyo.
+
+3. Sin garantía
+   El addon se ofrece «tal cual», sin garantía de ningún tipo. Los autores no responden de
+   daños o pérdidas que pueda causar su uso.
+
+4. Partes de terceros
+   World of Warcraft, sus iconos, texturas y sonidos son de Blizzard Entertainment.
+   Las piezas de otros autores siguen siendo suyas y conservan sus propias licencias; esta
+   licencia no se aplica a ellas. En este addon son de terceros:
+   - Datos/Botin.lua: la lista de qué objetos suelta cada jefe se obtuvo de los datos de
+     AtlasLootClassic.

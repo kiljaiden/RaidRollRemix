@@ -1,0 +1,43 @@
+## Interface: 30300
+## Title: |cffe6b34dRaid Roll|r |cffece5d2Remix|r
+## Notes: La mesa de dados de la banda: tiradas, la ventanita clásica, reservas, GDKP, consejo de botín, comercio de 2 horas, fallos automáticos e historial.
+## Notes-esES: La mesa de dados de la banda: tiradas, la ventanita clásica, reservas, GDKP, consejo de botín, comercio de 2 horas, fallos automáticos e historial.
+## Notes-esMX: La mesa de dados de la banda: tiradas, la ventanita clásica, reservas, GDKP, consejo de botín, comercio de 2 horas, fallos automáticos e historial.
+## Author: Crok y Don Arequipa
+## X-License: Licencia compartida: se puede modificar y publicar dando crédito a Crok y Don Arequipa (ver LICENCIA.txt)
+## X-Copyright: Copyright (c) 2026 Crok y Don Arequipa
+## X-Dedicatoria: Creado por Crok y Don Arequipa
+## X-Icon: Interface\AddOns\RaidRollRemix\Media\emblema
+## Version: 7.1.0
+## SavedVariables: RaidRollRemixDB
+
+Nucleo.lua
+Datos\Botin.lua
+Motor\Fallos.lua
+Motor\Registro.lua
+Motor\Reparto.lua
+Motor\Reservas.lua
+Motor\Tiradas.lua
+Motor\GDKP.lua
+Motor\Consejo.lua
+Motor\Red.lua
+Motor\Comercio.lua
+Motor\Bufos.lua
+Motor\Extras.lua
+UI\Piezas.lua
+UI\Letra.lua
+UI\Dados.lua
+UI\Botin.lua
+UI\Cartas.lua
+UI\Consejo.lua
+UI\Reloj.lua
+UI\Mesa.lua
+UI\Reservas.lua
+UI\Fallos.lua
+UI\Cumplimiento.lua
+UI\Pulls.lua
+UI\GDKP.lua
+UI\Banda.lua
+UI\Archivo.lua
+UI\Ajustes.lua
+UI\Ventana.lua
